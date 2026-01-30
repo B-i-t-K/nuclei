@@ -190,6 +190,8 @@ type Options struct {
 	DisableClustering bool
 	// UseInstalledChrome skips chrome install and use local instance
 	UseInstalledChrome bool
+	// ChromePath specifies the path to the Chrome binary
+	ChromePath string
 	// SystemResolvers enables override of nuclei's DNS client opting to use system resolver stack.
 	SystemResolvers bool
 	// ShowActions displays a list of all headless actions

@@ -193,6 +193,7 @@ type HeadlessOpts struct {
 	ShowBrowser     bool
 	HeadlessOptions []string
 	UseChrome       bool
+	ChromePath      string // path to the Chrome browser binary
 }
 
 // EnableHeadless allows execution of headless templates
@@ -208,6 +209,7 @@ func EnableHeadlessWithOpts(hopts *HeadlessOpts) NucleiSDKOptions {
 			e.opts.PageTimeout = hopts.PageTimeout
 			e.opts.ShowBrowser = hopts.ShowBrowser
 			e.opts.UseInstalledChrome = hopts.UseChrome
+			e.opts.ChromePath = hopts.ChromePath
 		}
 		return nil
 	}

@@ -74,7 +74,10 @@ func New(options *types.Options) (*Browser, error) {
 
 		// if musl is used, most likely we are on alpine linux which is not supported by go-rod, so we fallback to default chrome
 		useMusl, _ := fileutil.UseMusl(executablePath)
-		if options.UseInstalledChrome || useMusl {
+		// Use custom Chrome path if provided
+		if options.ChromePath != "" {
+			chromeLauncher.Bin(options.ChromePath)
+		} else if options.UseInstalledChrome || useMusl {
 			if chromePath, hasChrome := launcher.LookPath(); hasChrome {
 				chromeLauncher.Bin(chromePath)
 			} else {
